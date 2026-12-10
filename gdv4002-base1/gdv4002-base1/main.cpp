@@ -2,7 +2,7 @@
 #include "Keys.h"
 #include <bitset>
 #include "Player.h"
-
+#include "Enemy.h"
 // Function prototypes
 void myUpdate(GLFWwindow* window, double tDelta);
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -48,11 +48,20 @@ int main(void) {
 		addObject("player", mainPlayer);
 
 
-		addObject("jq", glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\jq.png");
+		// 1. Load enemy texture 
+		GLuint enemyTexture = loadTexture("Resources\\Textures\\jq.png");
 
-		addObject("jq", glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\jq.png");
+		// 2. Create enemy objects
+		Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
 
-		addObject("jq", glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\jq.png");
+		Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 1.0f, glm::radians(90.0f));
+
+		Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 2.0f, glm::radians(60.0f));
+
+		// Add enemy objects to the engine
+		addObject("enemy1", enemy1);
+		addObject("enemy2", enemy2);
+		addObject("enemy3", enemy3);
 
 
 		listGameObjectKeys();
@@ -82,6 +91,16 @@ float enemyPhaseVelocity[3] = { glm::radians(90.0f),
 
 void myUpdate(GLFWwindow* window, double tDelta) {
 
+	GameObject2D* player = getObject("player");
+	player->update(tDelta);
+
+	GameObject2D* enemy1 = getObject("enemy1");
+	enemy1->update(tDelta);
+	GameObject2D* enemy2 = getObject("enemy2");
+	enemy2->update(tDelta);
+	GameObject2D* enemy3 = getObject("enemy3");
+	enemy3->update(tDelta);
+
 		float ventiRotationSpeed = glm::radians(90.0f);
 		GameObject2D* venti = getObject("venti");
 		venti->orientation += ventiRotationSpeed * tDelta;
@@ -90,13 +109,7 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 		GameObject2D* cat = getObject("cat");
 		cat->orientation += catRotationSpeed * tDelta;
 
-		GameObjectCollection jqObjects = getObjectCollection("jq");
-
-		for (int i = 0; i < jqObjects.objectCount; i++)
-		{
-			jqObjects.objectArray[i]->position.y = sinf(enemyPhase[i]); // assume phase stored in radians so no conversion needed
-			enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
-		}
+		
 		
 
 }
