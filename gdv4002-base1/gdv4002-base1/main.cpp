@@ -70,6 +70,7 @@ int main(void) {
 	// Set callback functions
 	//
 
+
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler);
 
