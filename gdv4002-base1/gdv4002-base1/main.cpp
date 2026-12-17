@@ -181,3 +181,6 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 	}
 }
 
+
+
+/// GOT UP TO 8.3 (add gravity)

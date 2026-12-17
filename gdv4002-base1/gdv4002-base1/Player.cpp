@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Engine.h"
 #include "keys.h"
 #include <bitset>
 
@@ -39,6 +40,23 @@ void Player::update(double tDelta) {
 		F += glm::vec2(thrust, 0.0f);
 	}
 
+	// add impulse force
+	if (position.y < -getViewplaneHeight() / 2.0f) {
+
+		F += glm::vec2(0.0f, 10.0f);
+	}
+	if (position.y > getViewplaneHeight() / 2.0f) {
+
+		F += glm::vec2(0.0f, -10.0f);
+	}
+	if (position.x < -getViewplaneWidth() / 2.0f) {
+
+		F += glm::vec2(10.0f, 0.0f);
+	}
+	if (position.x > getViewplaneWidth() / 2.0f) {
+
+		F += glm::vec2(-10.0f, -0.0f);
+	}
 
 	// 2. calculate acceleration.  If f=ma, a = f/m
 	glm::vec2 a = F * (1.0f / mass);
