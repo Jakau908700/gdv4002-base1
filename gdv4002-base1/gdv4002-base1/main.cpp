@@ -35,6 +35,12 @@ int main(void) {
 			glm::vec2(0.5f, 1.0f), 
 			"Resources\\Textures\\venti.png");
 
+		addObject("agentstone",
+			glm::vec2(-2.0f, -2.0f),
+			glm::radians(0.0f),
+			glm::vec2(2.0f, 2.0f),
+			"Resources\\Textures\\agentstone.png");
+
 		addObject("cat", 
 			glm::vec2(2.0f, -1.0f),
 			glm::radians(26.0f),
@@ -43,7 +49,7 @@ int main(void) {
 
 		GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
 
-		Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f);
+		Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f, 1.0f);
 
 		addObject("player", mainPlayer);
 
